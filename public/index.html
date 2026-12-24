@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexBit Studio — Post + Video</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAExElEQVR42sWXa4hUZRjHf+8755w5Z3fbVp113VWDxbwuXpCUli5abUYRQkqU9iUC6WIqUh+CJLeoD33oAhFISPUhTQqxD0FSBklJrEZsJq1Suel62dG96LnMjLOz5+nDmRn3doagWgfeYc5zzvB7n+f5P8/zHsWIT3396hoxs8+IYh2wAJiCCAAjv0u24kVkLdvG3ItuXgb5RaE/Gkx37gPC0hOq9CM1q3WVhLIPxYyxoH8JH2VDOGKEQ4/29XVdLG8gNat1lYh8DVj/M7xk6x5CWoNLJ9K6vn51jYSybxLhCDQbqL2ASlTVNWxFqXWTCC/Zmp2aaZ06EtykwwEhFP2UBhbeCHhRgLcbQF0cvPrZNdj3LUEsA1VlE14YxN2xh8KZdCy8ZvMTWMsWQ0FDQZP/8Se8PXvHwYv/TelKntsPrcBY0ow5/xYSsxswVy6g7oMt6NrqWM+dO+/BbFqI0bQIo7EF87YH4uAIKF0p7JIrIKFGRMNQAnImidRsbn5jCyqhJgy7+A6h5yCuQ+g6ECTj4CCCrpRz9/XPwAUCCwILCSwkSGK2LKd686YJcx56dhkunoPyzVg4gK4kuKHOP7n64m7EM5DAirzxLcRP4qxaS9XD68cJTnwb7VlYXgLHBSeggpBBV1K7SibJHT6K/86niGcjnl0Or7gOVWu3YC29a1SIHZ8I7EGVB7YfDwdBVyq12m3Po6qqyXzxJZnPD5bB4kZ5Vr7DlPWvYTbOKyfSDiSCFzeRDOLh1yMQU+d66lxqt76KMkz8T3aRO3IM5SUxPAPbVTgeVOermPXI2yRqUoAw/PtxnKLnSQ+sDLFwREobmLjJSMYmMbOV6o2vgAj+xzvRXb/heIzy8iY1nVvXvIVO2Jw91E7h7CmSnsL2FVagYuFSEmFch9OBQdLT1M1pY2rbViSfpW/PCxjne6P8jlhT7EXMW9lOWMhy6rvtqL7+cgTi4ECxDGPaqx0oHDcS04yWDaSWbWDY76dn/zaMfq8YZkXSV9ieYmbd/cyZ8zTXsr0cP7adhH8NK6dj4WNEOL6325kI7riRl43N6wEhd+U0p799CfPq8PVcB9Fa0LiJmakHueIe59eT7ZhZiYUDGJUGSzKAJJAoQGJIoQJVfnrwUgenf36TxXNfRhdAD4MuKPSwYkVTO9mgh56Br9CFeHhRhPFTzQoiIdmeIulHJTVyqp07v5+//vgQK6uwMgorC1YW7HySu5vepcps4Iz7VSx8fBmO6dnJIApvCW5mx4/UrnPvc7H3IOY1MIYgMRxFrIYUbTPew8COhUcaqDDPzWykYjMDZkZh5tQEgyXk6IWdDPidUaoKYBTXND2f1qk7YuHXyzDmMBFtoBjeDJi5iafacJjj8PntZHPnSBRADQPF1WAuj4VHZSjlmI4bLAN9HeC5SMYlzLr0uR2xbTsXDvBN73NczXWTH/LI56PVk/khFg6CqmtYehlI/dNjVKXBUkntE8ER+jXQcYPggJzUiNp9g+CIkgMKUHXTlxwCuXcy4aAuVFv+PA3IEOFGoHvy4OQV4ePpdDrQAMGlE+l8WLhDIUcmAX5RIW3eYPf3o96OS2VZm2p5TCmeBJaBTP9v4GoAwi5RcqDGzOxKp9Plk+LfUGW6FZaPSPgAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#0f172a">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link rel="stylesheet" href="css/post-studio.css">
+</head>
+<body>
+<aside>
+  <h1 id="ttl"><span id="wm0" style="display:inline-block;height:30px;vertical-align:middle"></span> <img src="" alt="" style="width:34px;height:34px;vertical-align:middle;margin-inline:6px"> Post Studio</h1>
+  <div id="warn" class="warn hide">الحفظ التلقائي في المتصفح واقف (المساحة امتلأت). نزّلي نسخة احتياطية دلوقتي من "الحفظ والنسخ الاحتياطي" تحت قبل ما تقفلي الصفحة.</div>
+  <div class="row"><button class="sec" id="undo" title="Ctrl+Z">↶ تراجع</button><button class="sec" id="redo" title="Ctrl+Y">↷ إعادة</button></div>
+  <h2>السلايدات</h2>
+  <div class="chips" id="chips"></div>
+  <div class="row"><button class="sec" id="add">+ سلايد جديد</button><button class="sec" id="del">حذف السلايد</button></div>
+  <div class="row"><button class="sec" id="mvf">⬆ قدّم السلايد</button><button class="sec" id="mvb">⬇ أخّر السلايد</button></div>
+  <div class="note">تقدري كمان تسحبي الأرقام فوق وتفلتيها في مكان تاني للترتيب.</div>
+  <div class="row"><button class="sec" id="sug">اقترح لي بوست</button><button class="sec" id="series">سلسلة التسجيل</button></div>
+  <h2>المحتوى</h2>
+  <div><label>نوع التصميم</label>
+    <select id="tpl">
+      <option value="cover">غلاف سيشن (Session Cover)</option>
+      <option value="edu">كارت تعليمي (Concept Card)</option>
+      <option value="code">كارت كود (Code Snippet)</option>
+      <option value="quote">نصيحة / اقتباس (Tip)</option>
+      <option value="cta">إعلان وتسجيل (Registration CTA)</option>
+      <option value="ach">إنجاز / شهادة (LinkedIn)</option>
+      <option value="ba">قبل / بعد (مقارنة)</option>
+      <option value="tweet">تغريدة (X)</option>
+      <option value="thread">ثريد (رقم + عنوان)</option>
+      <option value="event">فعالية / ورشة (Facebook)</option>
+      <option value="qa">سؤال وجواب (Instagram)</option>
+      <option value="list">قايمة / خطوات (Checklist)</option>
+      <option value="faq">أسئلة شائعة (FAQ)</option>
+      <option value="testi">رأي طالب (Testimonial)</option>
+      <option value="term">مصطلح اليوم (Term of the Day)</option>
+      <option value="exam">سؤال امتحان (Exam Question)</option>
+      <option value="how">إزاي ده بيشتغل (How It Works)</option>
+      <option value="map">خريطة المنهج (Curriculum Map)</option>
+      <option value="thumb">ثمبنيل يوتيوب (YouTube Thumbnail)</option>
+    </select></div>
+  <div class="row"><div><label>لغة / اتجاه</label><select id="lang"><option value="rtl">عربي (يمين لشمال)</option><option value="ltr">English (LTR)</option></select></div>
+  <div><label>لون التمييز</label><select id="accent"><option value="brand">ألوان الهوية</option><option value="cyan">سماوي</option><option value="violet">بنفسجي</option><option value="green">أخضر</option><option value="amber">كهرماني</option><option value="rose">وردي</option></select></div></div>
+  <div class="row"><div><label>الخلفية</label><select id="theme"><option value="dark">غامقة</option><option value="light">فاتحة</option></select></div><div><label>لوجو الشريك</label><select id="partner"><option value="0">بدون</option><option value="1">إظهار</option></select></div></div>
+  <div class="row"><div><label>حرف N في الخلفية</label><select id="nmark"><option value="0">بدون</option><option value="1">خفيف</option><option value="2">واضح</option></select></div><div><label>روابط السوشيال</label><select id="soc"><option value="0">مخفية</option><option value="1">تظهر في السلايد</option></select></div></div>
+  <details><summary>🔗 حسابات السوشيال (بتتحفظ)</summary><div class="kit" id="socBox"></div></details>
+  <div><label>المقاس</label>
+    <select id="size"><option value="1080x1080">مربع 1080×1080 — إنستجرام / فيسبوك</option><option value="1080x1350">بورتريه 1080×1350 — إنستجرام / كاروسيل لينكدإن</option><option value="1080x1920">ستوري / ريلز 1080×1920</option><option value="1200x630">بوست رابط 1200×630 — لينكدإن / فيسبوك</option><option value="1600x900">تويتر / X 1600×900</option><option value="1280x720">يوتيوب 1280×720</option></select></div>
+  <div class="row"><div><label>شارة (Badge)</label><input id="badge"></div><div><label>حساب الفوتر (فاضي = بدون)</label><input id="handle" dir="ltr"></div></div>
+  <div id="w1"><label id="l1"></label><input id="f1"></div>
+  <div id="w2"><label id="l2"></label><input id="f2"></div>
+  <div><label>أيقونات (اختاري كذا واحدة، بتظهر جنب بعض)</label><div class="chips" id="icochips"></div>
+    <label style="margin-top:8px">أو ارفعي أيقوناتك (PNG / SVG)</label><input type="file" id="cico" accept="image/*" multiple>
+    <button class="sec" id="nocico" style="margin-top:6px;padding:6px">مسح أيقوناتي المرفوعة</button></div>
+  <div><label>عنوان صغير (Kicker)</label><input id="kicker"></div>
+  <div><label>حجم العنوان: <span id="tsv">100%</span></label><input type="range" id="tscale" min="60" max="140" step="5"></div>
+  <div><label>العنوان — الكلمة المميزة بين *نجمتين* (بتطلع سماوي بتوهّج)</label><textarea id="title"></textarea></div>
+  <div><label>النص</label><textarea id="body"></textarea></div>
+  <div id="listBox"><label id="itemsLbl">عناصر القايمة (كل سطر عنصر، لحد 8)</label><textarea id="items"></textarea><div id="lsBox"><label style="margin-top:6px">شكل القايمة</label><select id="lstyle"><option value="num">أرقام</option><option value="check">علامات صح</option></select></div></div>
+  <div><label>مراجعة المحتوى</label><select id="rev"><option value="0">لسه ماتراجعش تقنيًا</option><option value="1">اتراجع تقنيًا ✔</option></select></div>
+  <div><label>صورة (سكرين شوت أو غيره)</label><input type="file" id="img" accept="image/*"><button class="sec" id="noimg" style="margin-top:6px;padding:6px">إزالة الصورة</button></div>
+  <div id="codeBox"><label>كود</label><textarea id="code" style="font-family:'Fira Code',monospace;direction:ltr"></textarea></div>
+  <div><label>نص الزرار (في تصميم التسجيل)</label><input id="foot"></div>
+  <h2>🎨 لوحة الهوية</h2>
+  <details id="kitBox" open><summary>ألوان · خطوط · خلفية · شكل</summary>
+  <div class="kit">
+    <div class="row"><div><label>نطاق التطبيق</label><select id="kscope"><option value="all">كل السلايدات</option><option value="one">السلايد ده بس</option></select></div><div><label>بتعدّلي دلوقتي</label><div class="note" id="kmode" style="padding-top:8px"></div></div></div>
+    <div><label>قوالب جاهزة</label><div class="chips" id="kpre"></div></div>
+    <div class="row" style="grid-template-columns:1fr auto"><input id="kname" placeholder="اسم القالب الجديد" maxlength="20"><button class="sec" id="ksave" style="padding:6px 12px">حفظ</button></div>
+    <div><label>الألوان (للوضع الغامق/الفاتح الحالي)</label>
+      <div class="kcs">
+        <div><label>الخلفية</label><input type="color" id="k_bg"></div>
+        <div><label>الكروت</label><input type="color" id="k_bg2"></div>
+        <div><label>النص</label><input type="color" id="k_tx"></div>
+        <div><label>تمييز 1</label><input type="color" id="k_a1"></div>
+        <div><label>تمييز 2</label><input type="color" id="k_a2"></div>
+      </div>
+      <div class="note" style="margin-top:6px">لون التمييز بيشتغل لما "لون التمييز" فوق يبقى "ألوان الهوية".</div></div>
+    <div><label>الخط</label><select id="k_font"><option value="cairo">Cairo</option><option value="tajawal">Tajawal</option><option value="plex">IBM Plex Sans Arabic</option><option value="almarai">Almarai</option><option value="readex">Readex Pro</option></select></div>
+    <div class="row"><div><label>حجم النص: <span id="v_fs"></span></label><input type="range" id="k_fs" min="80" max="130" step="5"></div><div><label>حجم الفوتر: <span id="v_ffs"></span></label><input type="range" id="k_ffs" min="80" max="160" step="5"></div></div>
+    <div><label>الخلفية</label><select id="k_bgm"><option value="glow">توهج (الافتراضي)</option><option value="solid">سادة</option><option value="grad">تدرج</option><option value="img">صورة بتغميق</option><option value="dots">نقش نقط</option><option value="grid">نقش شبكة</option></select></div>
+    <div id="kgrad" class="hide"><div class="row"><div><label>لون 1</label><input type="color" id="k_g1"></div><div><label>لون 2</label><input type="color" id="k_g2"></div></div><label style="margin-top:6px">الزاوية: <span id="v_gang"></span></label><input type="range" id="k_gang" min="0" max="360" step="15"></div>
+    <div id="kimg" class="hide"><label>صورة الخلفية</label><input type="file" id="k_bgimg" accept="image/png,image/jpeg,image/webp"><button class="sec" id="k_rmimg" style="margin-top:6px;padding:6px">إزالة الصورة</button><label style="margin-top:6px">التغميق: <span id="v_dim"></span></label><input type="range" id="k_dim" min="0" max="90" step="5"></div>
+    <div class="row"><div><label>استدارة الكروت: <span id="v_rad"></span></label><input type="range" id="k_rad" min="0" max="160" step="10"></div><div><label>الهوامش: <span id="v_pad"></span></label><input type="range" id="k_pad" min="60" max="130" step="5"></div></div>
+    <div class="row"><div><label>حجم اللوجو: <span id="v_lg"></span></label><input type="range" id="k_lg" min="70" max="160" step="10"></div><div><label>مكان اللوجو</label><select id="k_lpos"><option value="l">شمال</option><option value="r">يمين</option></select></div></div>
+    <button class="sec" id="kapply">طبّقي ألوان الهوية على كل السلايدات</button>
+    <button class="sec" id="kreset">رجّعي الهوية الافتراضية (NexBit)</button>
+  </div></details>
+  <h2>لوجو الشريك</h2>
+  <div><label>لوجو شريك / متحدث (يظهر جنب NexBit لما تختاري "إظهار")</label><input type="file" id="lgp" accept="image/*"><button class="sec" id="rmp" style="margin-top:6px;padding:6px">مسح لوجو الشريك</button></div>
+  <div><label>نسخة لوجو NexBit للخلفيات الفاتحة (اختياري)</label><input type="file" id="lgl" accept="image/*"><button class="sec" id="rml" style="margin-top:6px;padding:6px">مسح نسخة الفاتح</button></div>
+  <h2>التصدير</h2>
+  <div><label>جودة التصدير</label><select id="q"><option value="1">عادية (1×)</option><option value="2">مضاعفة (2×) — أوضح وأتقل</option></select></div>
+  <button id="dl">تحميل السلايد الحالي PNG</button>
+  <button id="dlall">تحميل كل السلايدات ZIP</button>
+  <button id="dlpdf">تحميل PDF (كاروسيل لينكدإن)</button>
+  <h2>كابشن جاهز</h2>
+  <div class="row"><div><label>لينك التسجيل</label><input id="link" dir="ltr"></div><div><label>اسم الحملة (UTM)</label><input id="camp" dir="ltr"></div></div>
+  <div class="row"><select id="plat"><option value="ig">إنستجرام</option><option value="li">لينكدإن</option><option value="x">تويتر / X</option><option value="fb">فيسبوك</option><option value="yt">يوتيوب (وصف)</option></select><button class="sec" id="mkcap">اكتب كابشن</button></div>
+  <textarea id="cap" readonly placeholder="الكابشن هيظهر هنا…"></textarea>
+  <label>لينك التتبع للمنصة دي (حطيه في البايو أو التعليق)</label><div class="row" style="grid-template-columns:1fr auto"><input id="utm" dir="ltr" readonly><button class="sec" id="cputm" style="padding:6px 12px">نسخ</button></div>
+  <div class="row"><button class="sec" id="cpcap">نسخ</button><span id="cnt" style="font-size:12px;color:var(--mu);align-self:center"></span></div>
+  <h2>قوالبي</h2>
+  <div class="chips" id="saved"></div>
+  <button class="sec" id="savetpl">حفظ السلايد كقالب</button>
+  <div class="row"><button class="sec" id="calBtn">📅 تقويم النشر</button><button class="sec" id="repBtn">💬 ردود جاهزة</button></div>
+  <h2>الحفظ والنسخ الاحتياطي</h2>
+  <div class="row"><button class="sec" id="bk">⬇ حفظ نسخة احتياطية</button><button class="sec" id="rsb">⬆ استرجاع نسخة</button></div>
+  <input type="file" id="rs" accept=".json,application/json" class="hide">
+  <div class="note" id="bkinfo"></div>
+  <div id="syncBox" class="hide"><h2>مزامنة الفريق</h2>
+    <input id="tk" type="password" dir="ltr" placeholder="مفتاح الفريق" autocomplete="off">
+    <div class="row" style="margin-top:6px"><button class="sec" id="syUp">⬆ رفع للسيرفر</button><button class="sec" id="syDn">⬇ سحب من السيرفر</button></div>
+    <div class="note" id="syInfo">الصور الكبيرة (صور السلايدات) مابتتزامنش، الباقي بيتزامن.</div></div>
+  <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="safeck" style="width:auto"> إظهار المساحة الآمنة (مش بتظهر في التصدير)</label>
+  <button class="sec" id="reset">مسح كل شيء والبدء من جديد</button>
+</aside>
+<main><div id="wrap"><div id="post"></div><div id="safe"></div></div></main>
+<dialog id="calDlg">
+  <div class="dh"><span>📅 تقويم النشر والمتابعة</span><button class="sec" id="calClose">إغلاق</button></div>
+  <div class="cbar"><button class="sec" id="calAdd">+ صف جديد</button><button class="sec" id="calCur">+ من السلايد الحالي</button><button class="sec" id="calSort">ترتيب بالتاريخ</button><button class="sec" id="calCsv">تصدير CSV (إكسل)</button></div>
+  <div class="cw"><table id="calT"></table></div>
+  <div id="calSum"></div>
+</dialog>
+<dialog id="repDlg">
+  <div class="dh"><span>💬 ردود جاهزة</span><button class="sec" id="repClose">إغلاق</button></div>
+  <div class="note">الأقواس [زي كده] أماكن لازم تعدليها بالمعلومة الحقيقية قبل ما تبعتي الرد. كل الردود قابلة للتعديل وبتتحفظ.</div>
+  <div class="cbar" style="margin-top:8px"><button class="sec" id="repAdd">+ رد جديد</button><button class="sec" id="repReset">رجّعي الردود الافتراضية</button></div>
+  <div id="repList"></div>
+</dialog>
+<script src="js/assets/logo.js"></script>
+<script src="js/assets/wordmark.js"></script>
+<script src="js/post-studio/state.js"></script>
+<script src="js/assets/background.js"></script>
+<script src="js/post-studio/render.js"></script>
+<script src="js/post-studio/history.js"></script>
+<script src="js/post-studio/editor.js"></script>
+<script src="js/post-studio/settings.js"></script>
+<script src="js/post-studio/brand-kit.js"></script>
+<script src="js/post-studio/backup.js"></script>
+<script src="js/post-studio/calendar.js"></script>
+<script src="js/post-studio/review.js"></script>
+<script src="js/post-studio/replies.js"></script>
+<script src="js/post-studio/team-sync.js"></script>
+<script src="js/post-studio/main.js"></script>
+<script src="js/layers.js"></script>
+<script src="js/studio-ui.js"></script>
+<script src="js/video-studio.js"></script>
+</body>
+</html>
