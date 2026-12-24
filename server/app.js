@@ -7,6 +7,7 @@ const { requireSession } = require('./middleware/sessionAuth');
 const { apiNotFound, errorHandler } = require('./middleware/errors');
 const { createStateStore } = require('./stores/stateStore');
 const { createProjectStore } = require('./stores/projectStore');
+const { createProjectDbStore } = require('./stores/projectDbStore');
 const { createStateService } = require('./services/stateService');
 const { createProjectService } = require('./services/projectService');
 const { createTtsService } = require('./services/ttsService');
@@ -39,7 +40,7 @@ function createApp(config, overrides = {}) {
     scenes: overrides.scenes || createSceneService(config.ai, fetchFn),
     avatar: overrides.avatar || createAvatarService(config.avatar, overrides.avatarAdapters || avatarAdapters),
     state: createStateService(overrides.stateStore || createStateStore(config.dataDir)),
-    projects: createProjectService(overrides.projectStore || createProjectStore(config.dataDir)),
+    projects: createProjectService(overrides.projectStore || (db ? createProjectDbStore(db) : createProjectStore(config.dataDir))),
   };
 
   const app = express();
