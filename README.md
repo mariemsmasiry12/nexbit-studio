@@ -38,3 +38,20 @@ npm start              # http://localhost:3000  (Chrome/Edge حديث)
 - الصور بتتخزن في IndexedDB (مش localStorage) وبتتشارك مع Video Studio. النسخة الاحتياطية JSON بتشمل الصور. صور السلايدات القديمة بتتنقل تلقائيًا لطبقات.
 - Video Studio: أنواع Reels/Shorts/TikTok، Story، Feed 4:5، مربع 1:1 + يوتيوب 16:9 (مع مناطق الواجهة الآمنة). طبقات صور ونصوص لكل مشهد (مع وقت ظهور/اختفاء)، تحكم في مكان وحجم العنوان والمحتوى والترجمة، هوية Post Studio (ثيم، لون تمييز، خط، خلفية، لوجو، شارة، حساب، سوشيال، N، رقم المشهد)، تراجع/إعادة (Ctrl+Z/Y).
 - حدود معروفة: الصور مش بتتزامن على سيرفر الفريق في Post Studio؛ في Video Studio بتتحفظ مع المشروع لو الحجم أقل من ~5MB. الظل اتشال من الصور لأن html2canvas مش بيرسمه صح.
+
+
+## التشغيل المحلي مع PostgreSQL
+
+1. افتحي Docker Desktop.
+2. شغلي القاعدة: `docker start nexbit-postgres`
+3. شغلي المشروع: `node server.js`
+4. الدخول من: http://127.0.0.1:3000
+
+بعد تنزيل المشروع على جهاز جديد: أنشئي قاعدة PostgreSQL، واعملي `.env` من `.env.example`، وبعدين:
+
+```
+npm ci
+npx prisma migrate deploy
+npx prisma generate
+node scripts/create-admin.js
+```

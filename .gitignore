@@ -1,3 +1,10 @@
 node_modules/
 data/
 .env
+
+/generated/prisma
+
+.agents/skills/
+.claude/skills/
+.windsurf/skills/
+skills-lock.json
