@@ -69,3 +69,30 @@ model Session {
   @@index([userId])
   @@map("sessions")
 }
+
+model Project {
+  id         String            @id
+  kind       String
+  name       String
+  campaignId String?           @map("campaign_id")
+  status     String            @default("draft")
+  rev        Int               @default(1)
+  data       Json
+  createdAt  DateTime          @map("created_at") @db.Timestamptz(3)
+  updatedAt  DateTime          @map("updated_at") @db.Timestamptz(3)
+  revisions  ProjectRevision[]
+
+  @@map("projects")
+}
+
+model ProjectRevision {
+  projectId String   @map("project_id")
+  rev       Int
+  at        DateTime @db.Timestamptz(3)
+  name      String
+  data      Json
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
+  @@id([projectId, rev])
+  @@map("project_revisions")
+}
