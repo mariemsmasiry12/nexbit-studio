@@ -3,6 +3,7 @@
 // so tests can build an app with a temp data dir and fake providers (Dependency Inversion).
 const express = require('express');
 const { createAuth } = require('./middleware/auth');
+const { requireSession } = require('./middleware/sessionAuth');
 const { apiNotFound, errorHandler } = require('./middleware/errors');
 const { createStateStore } = require('./stores/stateStore');
 const { createProjectStore } = require('./stores/projectStore');
@@ -28,10 +29,12 @@ function createDb(url) {
 
 function createApp(config, overrides = {}) {
   const fetchFn = overrides.fetch || fetch;
+    const db = overrides.db || createDb(config.databaseUrl);
+  const sessions = createAuthService(db);
   const deps = {
     config,
-    auth: createAuth(config.teamKey),
-    sessions: createAuthService(overrides.db || createDb(config.databaseUrl)),
+    sessions,
+    auth: db ? requireSession(sessions) : createAuth(config.teamKey),
     tts: overrides.tts || createTtsService(config.tts, fetchFn),
     scenes: overrides.scenes || createSceneService(config.ai, fetchFn),
     avatar: overrides.avatar || createAvatarService(config.avatar, overrides.avatarAdapters || avatarAdapters),

@@ -27,3 +27,5 @@ module.exports = ({ config, sessions }) => {
 
   return r;
 };
+
+module.exports.readToken = readToken;
