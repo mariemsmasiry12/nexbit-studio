@@ -14,6 +14,7 @@ const { createTtsService } = require('./services/ttsService');
 const { createSceneService } = require('./services/sceneService');
 const { createAvatarService } = require('./services/avatarService');
 const { createAuthService } = require('./services/authService');
+const { createStateDbStore } = require('./stores/stateDbStore');
 const avatarAdapters = require('./services/avatarAdapters');
 const configRoutes = require('./routes/config');
 const mediaRoutes = require('./routes/media');
@@ -39,7 +40,7 @@ function createApp(config, overrides = {}) {
     tts: overrides.tts || createTtsService(config.tts, fetchFn),
     scenes: overrides.scenes || createSceneService(config.ai, fetchFn),
     avatar: overrides.avatar || createAvatarService(config.avatar, overrides.avatarAdapters || avatarAdapters),
-    state: createStateService(overrides.stateStore || createStateStore(config.dataDir)),
+    state: createStateService(overrides.stateStore || (db ? createStateDbStore(db) : createStateStore(config.dataDir))),
     projects: createProjectService(overrides.projectStore || (db ? createProjectDbStore(db) : createProjectStore(config.dataDir))),
   };
 

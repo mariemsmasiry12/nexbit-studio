@@ -96,3 +96,11 @@ model ProjectRevision {
   @@id([projectId, rev])
   @@map("project_revisions")
 }
+
+model TeamState {
+  id   Int   @id @default(1)
+  at   Float
+  data Json
+
+  @@map("team_state")
+}
