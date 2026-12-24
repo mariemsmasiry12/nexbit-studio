@@ -32,6 +32,8 @@ function loadConfig(env = process.env, root = ROOT) {
     host: E.HOST || '127.0.0.1',
     port: Number(E.PORT) || 3000,
     teamKey: E.TEAM_KEY || '',
+    databaseUrl: E.DATABASE_URL || '',
+    cookieSecure: E.NODE_ENV === 'production',
     dataDir: path.resolve(E.DATA_DIR || path.join(root, 'data')),
     publicDir: path.join(root, 'public'),
     jsonLimit: '6mb',
