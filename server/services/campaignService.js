@@ -99,7 +99,28 @@ function createCampaignService(db) {
     },
     update,
     archive: (id) => update(id, { status: 'archived' }),
+      async videos() {
+      ensureDb();
+      const videos = await db.project.findMany({
+        where: { kind: 'video' },
+        select: { id: true, name: true, campaignId: true },
+        orderBy: { updatedAt: 'desc' },
+      });
+      return { videos };
+    },
+    async link(id, projectId) {
+      await find(id);
+      const { count } = await db.project.updateMany({ where: { id: projectId, kind: 'video' }, data: { campaignId: id } });
+      if (!count) throw new HttpError(404, 'الفيديو مش موجود');
+      return { ok: true };
+    },
+    async unlink(id, projectId) {
+      await find(id);
+      await db.project.updateMany({ where: { id: projectId, campaignId: id }, data: { campaignId: null } });
+      return { ok: true };
+    },
   };
+  
 }
 
 module.exports = { createCampaignService };
