@@ -51,7 +51,7 @@ function videoPicker(c, videos) {
       await load();
     };
     const other = v.campaignId && v.campaignId !== c.id ? ' (في حملة تانية)' : '';
-    label.append(check, ` ${v.name}${other}`);
+        label.append(check, ` ${v.kind === 'post' ? 'بوست' : 'فيديو'}: ${v.name}${other}`);
     box.append(label);
   }
   return box;

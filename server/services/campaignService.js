@@ -3,6 +3,7 @@ const { HttpError } = require('../utils/http');
 
 const STATUSES = ['draft', 'planned', 'active', 'paused', 'completed', 'archived'];
 const TEXT = ['description', 'objective', 'targetAudience'];
+const CONTENT_KINDS = ['video', 'post'];
 const UUID_RE = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const INCLUDE = { members: { include: { user: { select: { id: true, name: true } } } } };
 
@@ -99,19 +100,22 @@ function createCampaignService(db) {
     },
     update,
     archive: (id) => update(id, { status: 'archived' }),
-      async videos() {
+    async videos() {
       ensureDb();
       const videos = await db.project.findMany({
-        where: { kind: 'video' },
-        select: { id: true, name: true, campaignId: true },
+        where: { kind: { in: CONTENT_KINDS } },
+        select: { id: true, name: true, kind: true, campaignId: true },
         orderBy: { updatedAt: 'desc' },
       });
       return { videos };
     },
     async link(id, projectId) {
       await find(id);
-      const { count } = await db.project.updateMany({ where: { id: projectId, kind: 'video' }, data: { campaignId: id } });
-      if (!count) throw new HttpError(404, 'الفيديو مش موجود');
+      const { count } = await db.project.updateMany({
+        where: { id: projectId, kind: { in: CONTENT_KINDS } },
+        data: { campaignId: id },
+      });
+      if (!count) throw new HttpError(404, 'المحتوى مش موجود');
       return { ok: true };
     },
     async unlink(id, projectId) {
@@ -120,7 +124,6 @@ function createCampaignService(db) {
       return { ok: true };
     },
   };
-  
 }
 
 module.exports = { createCampaignService };

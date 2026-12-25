@@ -32,7 +32,7 @@ function select(options, value) {
 function card(item) {
   const el = document.createElement('article');
   const title = document.createElement('strong');
-  title.textContent = item.name;
+  title.textContent = `${item.kind === 'post' ? 'بوست' : 'فيديو'}: ${item.name}`;
   const date = document.createElement('input');
   date.type = 'datetime-local';
   date.value = toLocal(item.scheduledAt);
