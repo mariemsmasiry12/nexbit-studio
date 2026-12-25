@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+
+:root { color-scheme: dark; --bg: #0c1424; --panel: #152036; --line: #27344f; --text: #eef2ff; --muted: #9fb0cc; --teal: #39e0c6; --violet: #5b45f0; }
+* { box-sizing: border-box; }
+body { font-family: 'Cairo', system-ui, sans-serif; background: var(--bg); color: var(--text); max-width: 920px; margin: auto; padding: 20px 16px 48px; line-height: 1.7; }
+h1 { font-size: 2rem; font-weight: 800; margin: 24px 0; }
+h1::after { content: ''; display: block; width: 72px; height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--teal), var(--violet)); }
+h2 { font-size: 1.05rem; color: var(--teal); margin: 0 0 8px; }
+a { color: var(--teal); }
+body > a { display: inline-block; margin: 0 0 8px 6px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text); text-decoration: none; }
+body > a:hover { border-color: var(--teal); }
+
+input, textarea, select, button { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; }
+button { cursor: pointer; background: var(--violet); border-color: var(--violet); font-weight: 600; }
+button:hover { filter: brightness(1.15); }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+#message { color: var(--teal); min-height: 1.7em; }
+
+section, article, #form { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; margin: 0; }
+article { margin-top: 12px; }
+article button { margin-inline-end: 8px; }
+ul { margin: 0; padding: 0; list-style: none; color: var(--muted); }
+li { padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+
+body:has(#late) { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0 14px; align-content: start; }
+body:has(#late) > a { display: none; }
+body:has(#late) > h1, body:has(#late) > p { grid-column: 1 / -1; }
+body:has(#late) > section { margin-bottom: 14px; }
+section:has(#late) h2 { color: #ff8a7a; }
+.links { grid-column: 1 / -1; }
+.links a { display: inline-block; margin-inline-end: 6px; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text); text-decoration: none; }
+
+@media (min-width: 700px) {
+  #form { grid-template-columns: 1fr 1fr; }
+  #form label:has(textarea), #form label:first-child { grid-column: 1 / -1; }
+}
