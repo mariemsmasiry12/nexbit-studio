@@ -3,7 +3,8 @@ const { HttpError } = require('../utils/http');
 
 const PLATFORMS = ['facebook', 'instagram', 'linkedin', 'youtube', 'tiktok'];
 const STATUSES = ['idea', 'draft', 'review', 'approved', 'published'];
-const SELECT = { id: true, name: true, campaignId: true, scheduledAt: true, platform: true, contentStatus: true };
+const CONTENT_KINDS = ['video', 'post'];
+const SELECT = { id: true, name: true, kind: true, campaignId: true, scheduledAt: true, platform: true, contentStatus: true };
 
 function parse(body = {}) {
   const data = {};
@@ -32,7 +33,7 @@ function createCalendarService(db) {
     async list() {
       ensureDb();
       const items = await db.project.findMany({
-        where: { kind: 'video' },
+        where: { kind: { in: CONTENT_KINDS } },
         select: SELECT,
         orderBy: { scheduledAt: { sort: 'asc', nulls: 'last' } },
       });
@@ -40,8 +41,11 @@ function createCalendarService(db) {
     },
     async update(id, body) {
       ensureDb();
-      const { count } = await db.project.updateMany({ where: { id, kind: 'video' }, data: parse(body) });
-      if (!count) throw new HttpError(404, 'الفيديو مش موجود');
+      const { count } = await db.project.updateMany({
+        where: { id, kind: { in: CONTENT_KINDS } },
+        data: parse(body),
+      });
+      if (!count) throw new HttpError(404, 'المحتوى مش موجود');
       return db.project.findUnique({ where: { id }, select: SELECT });
     },
   };
