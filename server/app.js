@@ -15,6 +15,8 @@ const { createSceneService } = require('./services/sceneService');
 const { createAvatarService } = require('./services/avatarService');
 const { createAuthService } = require('./services/authService');
 const { createStateDbStore } = require('./stores/stateDbStore');
+const { createAssetService } = require('./services/assetService');
+const assetRoutes = require('./routes/assets');
 const avatarAdapters = require('./services/avatarAdapters');
 const configRoutes = require('./routes/config');
 const mediaRoutes = require('./routes/media');
@@ -47,12 +49,13 @@ function createApp(config, overrides = {}) {
     projects: createProjectService(overrides.projectStore || (db ? createProjectDbStore(db) : createProjectStore(config.dataDir))),
     campaigns: createCampaignService(db),
     calendar: createCalendarService(db),
+    assets: createAssetService(db, config.dataDir),
   };
 
   const app = express();
   app.use(express.json({ limit: config.jsonLimit }));
   app.use(express.static(config.publicDir));
-  app.use('/api', configRoutes(deps), authRoutes(deps), mediaRoutes(deps), stateRoutes(deps), projectRoutes(deps), campaignRoutes(deps), calendarRoutes(deps), apiNotFound);
+  app.use('/api', configRoutes(deps), authRoutes(deps), mediaRoutes(deps), stateRoutes(deps), projectRoutes(deps), campaignRoutes(deps), calendarRoutes(deps), assetRoutes(deps), apiNotFound);
   app.use(errorHandler);
   return app;
 }
