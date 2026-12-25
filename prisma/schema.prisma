@@ -77,6 +77,9 @@ model Project {
   kind       String
   name       String
   campaignId String?           @map("campaign_id")
+  scheduledAt   DateTime? @map("scheduled_at") @db.Timestamptz(3)
+  platform      String?
+  contentStatus String    @default("draft") @map("content_status")
   status     String            @default("draft")
   rev        Int               @default(1)
   data       Json

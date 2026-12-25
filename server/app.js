@@ -23,7 +23,8 @@ const projectRoutes = require('./routes/projects');
 const authRoutes = require('./routes/auth');
 const { createCampaignService } = require('./services/campaignService');
 const campaignRoutes = require('./routes/campaigns');
-
+const { createCalendarService } = require('./services/calendarService');
+const calendarRoutes = require('./routes/calendar');
 function createDb(url) {
   if (!url) return null;
   const { PrismaClient } = require('@prisma/client');
@@ -45,12 +46,13 @@ function createApp(config, overrides = {}) {
     state: createStateService(overrides.stateStore || (db ? createStateDbStore(db) : createStateStore(config.dataDir))),
     projects: createProjectService(overrides.projectStore || (db ? createProjectDbStore(db) : createProjectStore(config.dataDir))),
     campaigns: createCampaignService(db),
+    calendar: createCalendarService(db),
   };
 
   const app = express();
   app.use(express.json({ limit: config.jsonLimit }));
   app.use(express.static(config.publicDir));
-  app.use('/api', configRoutes(deps), authRoutes(deps), mediaRoutes(deps), stateRoutes(deps), projectRoutes(deps), campaignRoutes(deps), apiNotFound);
+  app.use('/api', configRoutes(deps), authRoutes(deps), mediaRoutes(deps), stateRoutes(deps), projectRoutes(deps), campaignRoutes(deps), calendarRoutes(deps), apiNotFound);
   app.use(errorHandler);
   return app;
 }
