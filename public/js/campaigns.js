@@ -31,7 +31,33 @@ function button(text, onClick) {
   return b;
 }
 
-function card(c) {
+
+function videoPicker(c, videos) {
+  const box = document.createElement('div');
+  box.append('الفيديوهات:');
+  if (!videos.length) box.append(' مفيش فيديوهات محفوظة على السيرفر');
+  for (const v of videos) {
+    const label = document.createElement('label');
+    const check = document.createElement('input');
+    check.type = 'checkbox';
+    check.checked = v.campaignId === c.id;
+    check.onchange = async () => {
+      try {
+        await api(`/${c.id}/videos/${v.id}`, check.checked ? 'PUT' : 'DELETE');
+        message.textContent = 'اتحفظت';
+      } catch (e) {
+        message.textContent = e.message;
+      }
+      await load();
+    };
+    const other = v.campaignId && v.campaignId !== c.id ? ' (في حملة تانية)' : '';
+    label.append(check, ` ${v.name}${other}`);
+    box.append(label);
+  }
+  return box;
+}
+
+function card(c, videos) {
   const el = document.createElement('article');
   const lines = [
     `${c.name} (${STATUS[c.status]})`,
@@ -55,12 +81,13 @@ function card(c) {
       await load();
     }));
   }
+    el.append(videoPicker(c, videos));
   return el;
 }
 
 async function load() {
-  const { campaigns } = await api('');
-  list.replaceChildren(...campaigns.map(card));
+  const [{ campaigns }, { videos }] = await Promise.all([api(''), api('/videos')]);
+  list.replaceChildren(...campaigns.map((c) => card(c, videos)));
 }
 
 form.addEventListener('submit', async (event) => {
