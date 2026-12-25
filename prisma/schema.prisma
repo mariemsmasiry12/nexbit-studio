@@ -17,6 +17,7 @@ model User {
   updatedAt    DateTime   @updatedAt @map("updated_at") @db.Timestamptz
   roles        UserRole[]
   sessions     Session[]
+  assets Asset[]
   createdCampaigns Campaign[]
   campaigns        CampaignMember[]
 
@@ -141,3 +142,14 @@ model CampaignMember {
   @@map("campaign_members")
 }
 
+model Asset {
+  id           String   @id @default(uuid()) @db.Uuid
+  originalName String   @map("original_name") @db.VarChar(255)
+  mimeType     String   @map("mime_type")
+  sizeBytes    Int      @map("size_bytes")
+  uploadedById String   @map("uploaded_by") @db.Uuid
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz
+  uploadedBy   User     @relation(fields: [uploadedById], references: [id])
+
+  @@map("assets")
+}

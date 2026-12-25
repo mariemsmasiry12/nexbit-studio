@@ -1,7 +1,7 @@
 const nav = document.createElement('nav');
 nav.style.cssText = 'position:fixed;left:16px;bottom:96px;z-index:50;display:grid;gap:8px';
 
-for (const [href, text] of [['/campaigns.html', 'الحملات'], ['/calendar.html', 'التقويم'], ['/login.html', 'حسابي']]) {
+for (const [href, text] of [['/campaigns.html', 'الحملات'], ['/calendar.html', 'التقويم'], ['/library.html', 'المكتبة'], ['/login.html', 'حسابي']]) {
   const link = document.createElement('a');
   link.href = href;
   link.textContent = text;
